@@ -22,11 +22,11 @@
   t.src=v;s=b.getElementsByTagName(e)[0];
   s.parentNode.insertBefore(t,s)}(window,document,'script',
   'https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init','1133368601994549');
+  fbq('init','1294526649348599');
   fbq('track','PageView');
   </script>
   <noscript><img height="1" width="1" style="display:none"
-  src="https://www.facebook.com/tr?id=1133368601994549&ev=PageView&noscript=1"/></noscript>
+  src="https://www.facebook.com/tr?id=1294526649348599&ev=PageView&noscript=1"/></noscript>
 
   <style>
     :root{
@@ -101,18 +101,21 @@
     .footer-txt{font-size:14px;margin-top:25px;opacity:.9}
     .copyright{font-size:13px;margin-top:30px;padding:20px 15px;border-top:1px solid rgba(255,255,255,.2)}
 
-    /* Form Popup */
-    #formBackdrop,#formContainer{position:fixed;inset:0;z-index:9999;opacity:0;visibility:hidden;transition:.4s}
-    #formBackdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(8px)}
-    #formContainer{display:flex;align-items:center;justify-content:center}
-    .form-card{background:var(--white);border-radius:10px;width:90%;max-width:500px;max-height:85vh;overflow-y:auto;padding:25px;box-shadow:0 0 20px rgba(0,0,0,.2);position:relative}
-    .form-card .btn-close{position:absolute;top:15px;right:15px;background:none;border:none;font-size:20px;cursor:pointer}
-    .form-card h2{color:var(--coral);margin-bottom:5px;text-align:center}
-    .form-card p{text-align:center;font-size:13px;color:#666;margin-bottom:20px}
+    /* Form Popup - UPDATED STYLES */
+    .form-backdrop{position:fixed;inset:0;z-index:9999;opacity:0;visibility:hidden;transition:.4s;background:rgba(0,0,0,.7);backdrop-filter:blur(8px)}
+    .form-backdrop.show{opacity:1;visibility:visible}
+    #formContainer{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0.92);z-index:10000;width:90%;max-width:500px;max-height:90vh;opacity:0;visibility:hidden;transition:.4s}
+    #formContainer.show{opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1)}
+    .form-card{background:var(--white);border-radius:10px;padding:25px;box-shadow:0 0 20px rgba(0,0,0,.2);position:relative;overflow-y:auto;max-height:85vh}
+    .form-card .btn-close{position:absolute;top:15px;right:15px;background:none;border:none;font-size:20px;cursor:pointer;z-index:10}
+    .form-card h2{color:var(--coral);margin-bottom:5px;text-align:center;font-size:1.5rem}
+    .form-card>p{text-align:center;font-size:13px;color:#666;margin-bottom:20px}
     .form-group{margin-bottom:15px}
     .form-group label{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--coral);margin-bottom:5px}
-    .form-group input,.form-group select{width:100%;padding:10px;border:2px solid #e5e5e5;border-radius:6px;background:var(--cream);color:var(--midnight)}
-    .submit-btn{width:100%;background:var(--success);color:var(--white);font-weight:700;padding:12px;border:none;border-radius:6px;cursor:pointer;margin-top:10px}
+    .form-group input,.form-group select{width:100%;padding:10px;border:2px solid #e5e5e5;border-radius:6px;background:var(--cream);color:var(--midnight);font-size:14px}
+    .form-group input:focus,.form-group select:focus{outline:none;border-color:var(--coral)}
+    .submit-btn{width:100%;background:var(--success);color:var(--white);font-weight:700;padding:12px;border:none;border-radius:6px;cursor:pointer;margin-top:10px;font-size:16px;transition:.3s}
+    .submit-btn:hover{transform:translateY(-2px);box-shadow:0 6px 15px rgba(0,201,183,.4)}
 
     @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}50%{transform:translateX(2px)}75%{transform:translateX(-1px)}}
     @media (max-width:480px){.cta-flex{flex-direction:column;align-items:center}.cta-tag{width:100%}}
@@ -206,7 +209,7 @@
 
   <div class="faq-item">
     <div class="faq-q">What kind of work will I be doing?</div>
-    <div class="faq-a">Digital skills: social media, content creation, digital marketing. 100 % legitimate.</div>
+    <div class="faq-a">Digital skills: social media, content creation, digital marketing. 100% legitimate.</div>
   </div>
   <div class="faq-item">
     <div class="faq-q">When can I expect results?</div>
@@ -250,7 +253,7 @@
 
   <div class="footer-txt">
     ✨ Empower her with skills • 🌈 Support her with vision • 🚀 Dreams to direction<br><br>
-    ❤️ <strong>With Strength & Sincerity, Farheen Almas </strong><br>
+    ❤️ <strong>With Strength & Sincerity, Farheen Almas</strong><br>
     👩‍🏫 Empowering Females to Empower
   </div>
 
@@ -260,32 +263,51 @@
   </div>
 </section>
 
-<!-- Form Popup -->
+<!-- Form Popup - UPDATED STRUCTURE -->
 <div id="formContainer">
   <div class="form-card">
     <button class="btn-close" id="closeFormBtn">✖</button>
-    <h2>👇 Fill Your Details</h2>
-    <p>Start your skill journey today</p>
-    <form id="popupForm">
+    <h2>🚀 Start Your Journey</h2>
+    <p>Fill details to get started</p>
+    <form id="popupForm" novalidate>
       <div class="form-group">
         <label><i data-lucide="user" width="16"></i> Full Name *</label>
         <input type="text" id="pfName" required placeholder="Your full name">
+      </div>
+      <div class="form-group">
+        <label><i data-lucide="phone" width="16"></i> Phone *</label>
+        <input type="tel" id="pfPhone" required placeholder="10-digit number" maxlength="10">
       </div>
       <div class="form-group">
         <label><i data-lucide="calendar" width="16"></i> Age *</label>
         <input type="number" id="pfAge" required placeholder="Your age" min="15" max="65">
       </div>
       <div class="form-group">
-        <label><i data-lucide="briefcase" width="16"></i> Profession *</label>
-        <input type="text" id="pfProf" required placeholder="Student / Housewife / Working">
+        <label><i data-lucide="users" width="16"></i> Gender *</label>
+        <select id="pfGender" required>
+          <option value="">Select</option>
+          <option value="female">Female</option>
+          <option value="male">Male</option>
+          <option value="other">Other</option>
+        </select>
       </div>
-      <button type="submit" class="submit-btn">✅ Send to WhatsApp</button>
+      <div class="form-group">
+        <label><i data-lucide="briefcase" width="16"></i> Profession *</label>
+        <select id="pfProf" required>
+          <option value="">Select</option>
+          <option>Student</option>
+          <option>Homemaker</option>
+          <option>Working Professional</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <button type="submit" class="submit-btn">📲 Send to WhatsApp</button>
     </form>
   </div>
 </div>
 
 <script>
-/* Counter animation */
+/* Counter animation - ORIGINAL */
 const counters=document.querySelectorAll('.counter');
 const counterObserver=new IntersectionObserver(entries=>{
   entries.forEach(entry=>{
@@ -306,11 +328,12 @@ const counterObserver=new IntersectionObserver(entries=>{
 },{threshold:0.3});
 counters.forEach(c=>counterObserver.observe(c));
 
-/* Form popup */
+/* Form popup - UPDATED LOGIC */
 const backdrop=document.getElementById('formBackdrop');
 const container=document.getElementById('formContainer');
 const closeBtn=document.getElementById('closeFormBtn');
 const popupForm=document.getElementById('popupForm');
+const WA_NUMBER_INT="919724262930"; // ✅ UPDATED NUMBER
 
 function openForm(){backdrop.classList.add('show');container.classList.add('show');document.body.style.overflow='hidden';}
 function closeForm(){backdrop.classList.remove('show');container.classList.remove('show');document.body.style.overflow='';popupForm.reset();}
@@ -318,32 +341,35 @@ document.querySelectorAll('.open-any').forEach(btn=>btn.addEventListener('click'
 backdrop.addEventListener('click',closeForm);
 closeBtn.addEventListener('click',closeForm);
 
-/* WhatsApp + Pixel */
+/* WhatsApp + Pixel - UPDATED */
 popupForm.addEventListener('submit',e=>{
   e.preventDefault();
   const name=document.getElementById('pfName').value.trim();
-  const age=document.getElementById('pfAge').value.trim();
-  const prof=document.getElementById('pfProf').value.trim();
-  if(!name||!age||!prof){alert('Please fill all fields');return;}
+  const phone=document.getElementById('pfPhone').value.replace(/\D/g,'');
+  const age=document.getElementById('pfAge').value;
+  const gender=document.getElementById('pfGender').value;
+  const prof=document.getElementById('pfProf').value;
+  
+  if(!name||phone.length<6||!age||!gender||!prof){alert('Please fill all fields correctly.');return;}
 
   /* Meta Pixel */
   if(typeof fbq==='function'){
     fbq('track','Contact');
-    fbq('track','Lead',{content_name:'WhatsApp Form',name:name,age:age,profession:prof});
+    fbq('track','Lead',{content_name:'WhatsApp Form',name:name,phone:phone,age:age,gender:gender,profession:prof});
   }
 
-  /* WhatsApp */
-  const msg=`Hello Farheen Ma'am,%0A%0AName: ${name}%0AAge: ${age}%0AProfession: ${prof}%0AI'm ready to start my skill journey.%0A#LandingPage`;
-  window.open(`https://wa.me/917983819665?text=${msg}`,'_blank');
+  /* WhatsApp - UPDATED NUMBER */
+  const msg=`Hello Farheen Ma'am,%0A%0AName: ${name}%0APhone: ${phone}%0AAge: ${age}%0AGender: ${gender}%0AProfession: ${prof}%0AI'm ready to start my skill journey.%0A#LandingPage`;
+  window.open(`https://wa.me/${WA_NUMBER_INT}?text=${msg}`,'_blank');
   closeForm();
 });
 
-/* FAQ */
+/* FAQ - ORIGINAL */
 document.querySelectorAll('.faq-q').forEach(q=>{
   q.addEventListener('click',()=>q.parentElement.classList.toggle('active'));
 });
 
-/* Scroll reveal steps */
+/* Scroll reveal steps - ORIGINAL */
 const stepCards=document.querySelectorAll('.step-card');
 const stepObserver=new IntersectionObserver(entries=>{
   entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');stepObserver.unobserve(entry.target);}});
