@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=5.0, maximum-scale=5.0">
+    <title>Farheen – Helping Women Learn Powerful Digital Skills ✨</title>
+    
+    <!-- SEO & Performance Meta -->
+    <meta name="description" content="Women-only community to learn real digital skills, build confidence and start working online from home with proper guidance.">
+    <meta property="og:image" content="https://i.ibb.co/6JpR2nQB/mariyam-mam-npicc.jpg">
+    <meta name="theme-color" content="#FF5E8E">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    
+    <!-- ✅ Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1294526649348599'); /* ✅ New Pixel ID */
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1294526649348599&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+
+    <style>
+        :root {
+            --primary-coral: #FF5E8E;
+            --lavender: #6A67CE;
+            --midnight: #1A1A2E;
+            --cream: #FFF9F9;
+            --white: #FFFFFF;
+            --text-dark: #1A1A2E;
+            --success: #00C9B7;
+            --shadow: 0 6px 20px rgba(106, 103, 206, 0.12);
+            --shadow-hover: 0 10px 30px rgba(106, 103, 206, 0.18);
+            --gold: #ffb642;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-in { animation: fadeInUp 0.6s ease-out forwards; opacity: 0; }
+        .animate-stagger { animation: fadeInUp 0.6s ease-out forwards; animation-delay: calc(var(--order) * 0.1s); opacity: 0; }
+
+        section { padding: 50px 0; position: relative; }
+        .mb-5 { margin-bottom: 1.5rem !important; }
+        .mb-4 { margin-bottom: 1rem !important; }
+        .mb-3 { margin-bottom: 0.75rem !important; }
+        .g-5 { gap: 1.5rem !important; }
+
+        /* HERO */
+        .hero-section {
+            background: linear-gradient(135deg, var(--white), var(--cream));
+            padding: 70px 0 40px;
+            overflow: hidden;
+        }
+
+        .badge-custom {
+            background: linear-gradient(135deg, var(--primary-coral), var(--lavender));
+            color: var(--white);
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            display: inline-block;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--midnight), var(--primary-coral));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        .hero-text-compact {
+            max-width: 600px;
+            margin: 0 auto 1.5rem;
+            font-size: 1.1rem;
+            line-height: 1.4;
+        }
+
+        /* VIDEO SECTION */
+        .video-section {
+            background: #000;
+            color: var(--gold);
+            padding: 40px 15px 50px;
+            text-align: center;
+        }
+
+        .video-badge {
+            display: inline-block;
+            padding: 12px 25px;
+            background: var(--gold);
+            color: #000;
+            font-weight: 700;
+            font-size: 15px;
+            border-radius: 30px;
+            animation: shakeY 1.5s infinite;
+            box-shadow: 0 0 8px rgba(255,182,66,0.4);
+            margin-bottom: 20px;
+        }
+
+        .video-section iframe {
+            width: 100%;
+            max-width: 800px;
+            height: 315px;
+            border: 0;
+            border-radius: 12px;
+            box-shadow: 0 0 18px rgba(0,0,0,0.6);
+        }
+
+        @keyframes shakeY {
+            0%,100% { transform:translateY(0); }
+            25% { transform:translateY(-5px); }
+            50% { transform:translateY(5px); }
+            75% { transform:translateY(-3px); }
+        }
+
+        /* ABOUT / COACH */
+        .about-section {
+            background: #000;
+            color: var(--gold);
+        }
+
+        .about-img {
+            width: 100%;
+            height: 400px;
+            border-radius: 15px;
+            object-fit: cover;
+            box-shadow: 0 0 16px rgba(255,182,66,0.35);
+            border: 6px solid #111;
+            transition: all 0.4s ease;
+            margin-top: 0 !important;
+        }
+
+        .about-img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 25px rgba(255,182,66,0.5);
+        }
+
+        .about-content {
+            padding-left: 0.5rem;
+        }
+
+        .about-badge {
+            background: var(--gold);
+            color: #000;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 14px;
+            display: inline-block;
+            margin-bottom: 15px;
+            animation: shakeX 1s infinite;
+        }
+
+        @keyframes shakeX {
+            0%,100% { transform:translateX(0); }
+            25% { transform:translateX(-2px); }
+            50% { transform:translateX(2px); }
+            75% { transform:translateX(-1px); }
+        }
+
+        .vision-box {
+            background:#111;
+            padding:15px 20px;
+            border-radius:12px;
+            margin-bottom:25px;
+            box-shadow:0 0 10px rgba(255,182,66,0.2);
+        }
+
+        /* WHATSAPP BTN */
+        .wa-btn {
+            background: #25D366;
+            color: #000;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 6px 18px rgba(0, 201, 120, 0.35);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-size: 0.95rem;
+            white-space: nowrap;
+        }
+
+        .wa-btn:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 12px 25px rgba(0, 201, 120, 0.5);
+        }
+
+        .wa-btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        /* STAT CARDS */
+        .stat-card {
+            background:#111;
+            padding:1.25rem;
+            border-radius:12px;
+            box-shadow:0 0 10px rgba(255,182,66,0.3);
+            text-align:center;
+            transition: all 0.3s ease;
+            height:100%;
+        }
+
+        .stat-card:hover {
+            transform:translateY(-5px);
+            box-shadow:0 0 16px rgba(255,182,66,0.6);
+        }
+
+        .counter {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--gold);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color:#d8b678;
+        }
+
+        /* SKILLS SECTION */
+        .skills-section {
+            background:#000;
+            color:var(--gold);
+            padding-top:40px;
+        }
+
+        .features-grid {
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+            gap:15px;
+            justify-items:center;
+        }
+
+        .feature-box {
+            background:linear-gradient(145deg,#1a1a1a,#111);
+            padding:15px 10px;
+            border-radius:12px;
+            box-shadow:0 0 8px rgba(255,182,66,0.15);
+            width:100%;
+            max-width:150px;
+            transition:transform 0.3s ease,box-shadow 0.3s ease;
+            cursor:pointer;
+            text-align:center;
+        }
+
+        .feature-box:hover {
+            transform:translateY(-6px) scale(1.05);
+            box-shadow:0 0 15px rgba(255,182,66,0.4);
+        }
+
+        .feature-icon {
+            font-size:22px;
+            background:radial-gradient(circle,#ffb642,#c27803);
+            color:#000;
+            border-radius:50%;
+            width:40px;
+            height:40px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            margin:0 auto 8px;
+        }
+
+        .feature-title {
+            font-weight:bold;
+            font-size:13px;
+            color:#ffb642;
+            margin-bottom:4px;
+        }
+
+        .feature-desc {
+            color:#cfcfcf;
+            font-size:12px;
+        }
+
+        /* STEPS SECTION (LIGHT) */
+        .steps-section {
+            background: var(--white);
+        }
+
+        .step-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+            height: 100%;
+        }
+
+        .step-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-coral), var(--lavender));
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        /* COACH STATS SECTION */
+        .coach-stats-section {
+            background: linear-gradient(135deg, var(--cream), var(--white));
+        }
+
+        /* FAQ SECTION */
+        .faq-shell {
+            max-width: 700px;
+            margin: auto;
+            padding: 40px 20px;
+            background: #111;
+            border-radius: 10px;
+            animation: fadeIn 1s ease-in-out both;
+            color: #ffb642;
+            box-shadow: 0 0 12px rgba(255, 182, 66, 0.15);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .faq-item {
+            background: #1a1a1a;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 6px rgba(255, 182, 66, 0.05);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question {
+            padding: 15px 20px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 15px;
+            position: relative;
+            background: #1a1a1a;
+            color: #f0c975;
+        }
+
+        .faq-question::after {
+            content: '▼';
+            position: absolute;
+            right: 20px;
+            color: #ffb642;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-question::after {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            background: #222;
+            padding: 0 20px;
+            font-size: 14px;
+            color: #e0d4b0;
+            transition: all 0.4s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 15px 20px;
+            max-height: 500px;
+        }
+
+        /* FINAL CTA */
+        .final-cta-section {
+            background: linear-gradient(135deg, var(--midnight), var(--primary-coral));
+            color: #fff;
+        }
+
+        /* FORM POPUP */
+        .form-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(8px);
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .form-backdrop.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        #formContainer {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            z-index: 10000;
+            max-width: 500px;
+            width: 90%;
+            max-height: 85vh;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+
+        #formContainer.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .form-control, .form-select {
+            border: 2px solid #E5E5E5;
+            border-radius: 8px;
+            padding: 0.6rem 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-coral);
+            box-shadow: 0 0 0 4px rgba(255, 94, 142, 0.15);
+        }
+
+        /* FOOTER COPYRIGHT */
+        .copyright-strip {
+            text-align:center;
+            font-size:13px;
+            color:#ffb642;
+            margin-top:0;
+            padding:20px 15px;
+            background:#000;
+            border-top:1px solid rgba(255,182,66,0.2);
+            font-weight:bold;
+            line-height:1.6;
+        }
+
+        .copyright-strip a {
+            color:#ffb642;
+            text-decoration:none;
+        }
+
+        /* MOBILE */
+        @media (max-width: 768px) {
+            section { padding: 40px 0; }
+            .hero-section { padding: 50px 0 30px; }
+            .about-img { height: 280px; }
+            .counter { font-size: 1.6rem; }
+            .wa-btn { width: 100%; justify-content: center; }
+            h1.display-3 { font-size: 2rem; }
+            h2.display-5 { font-size: 1.6rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- FORM POPUP BACKDROP -->
+    <div class="form-backdrop" id="formBackdrop"></div>
+
+    <!-- HERO -->
+    <section class="hero-section text-center">
+        <div class="container position-relative">
+            <div class="badge-custom animate-stagger mb-3" style="--order: 1;">🚺 Women Only Community</div>
+            
+            <h1 class="display-3 fw-bold gradient-text mb-2 animate-stagger" style="--order: 2;">
+                Learn Skills. Build Confidence.
+            </h1>
+            <p class="hero-text-compact text-muted animate-stagger" style="--order: 3;">
+                A safe space for women to learn digital skills, work online from home, and grow step-by-step with proper guidance.
+            </p>
+            
+            <button class="wa-btn open-any animate-stagger" style="--order: 4;" data-source="Hero Button">
+                <i data-lucide="message-circle" width="20"></i>
+                Talk with Team on WhatsApp
+            </button>
+        </div>
+    </section>
+
+    <!-- VIDEO SECTION -->
+    <section class="video-section">
+        <div class="container">
+            <div class="video-badge">👇 First Watch This Full Video 👇</div>
+            <div>
+                <iframe 
+                    src="https://www.youtube.com/embed/n25J8WqnWsA?si=tCCkijFWfw6KiQDg"
+                    title="Introduction Video"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen
+                    loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT / COACH -->
+    <section class="about-section py-5">
+        <div class="container">
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-6 animate-stagger" style="--order: 1;">
+                    <img src="https://i.ibb.co/6JpR2nQB/mariyam-mam-npicc.jpg" alt="Coach Farheen" class="about-img" loading="lazy">
+                </div>
+                <div class="col-lg-6 animate-stagger about-content" style="--order: 2;">
+                    <div class="about-badge">👩🏫 Your Coach</div>
+                    <h2 class="display-5 fw-bold mb-3" style="color:#ffb642;">Hi, I’m Farheen</h2>
+                    
+                    <div class="mb-3">
+                        <p class="fs-5 d-flex align-items-center gap-3 mb-2">🏡 A homemaker</p>
+                        <p class="fs-5 d-flex align-items-center gap-3 mb-2">💻 Working online with clients</p>
+                        <p class="fs-5 d-flex align-items-center gap-3">🎯 And a mentor for women who want to start their own online journey</p>
+                    </div>
+                    
+                    <div class="vision-box">
+                        <strong class="d-block mb-2">🎯 Mera Vision Simple Hai:</strong>
+                        <div style="font-weight:bold;">
+                            "Empowering Females" – un sab ke liye jo sirf sapne sochna nahi, unhe jeena chahti hain.
+                        </div>
+                    </div>
+                    
+                    <button class="wa-btn mb-4 open-any" data-source="About Section">
+                        <i data-lucide="message-circle" width="20"></i>
+                        Connect on WhatsApp
+                    </button>
+
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <div class="stat-card">
+                                <div class="counter" data-target="3" data-suffix="+">0</div>
+                                <div class="stat-label">Years of Practical Experience</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="stat-card">
+                                <div class="counter" data-target="300" data-suffix="+">0</div>
+                                <div class="stat-label">Women Personally Guided</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="stat-card">
+                                <div class="counter" data-target="1000" data-suffix="+">0</div>
+                                <div class="stat-label">Live & Recorded Sessions Delivered</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section class="skills-section">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-2" style="font-size:26px;">🌱 Aap Yahan Kya Seekhengi</h2>
+            <p class="text-center mb-4" style="color:#d8b678;font-size:14px;">
+                Real, skill-based aur sustainable online kaam ke liye foundation
+            </p>
+
+            <div class="features-grid">
+                <div class="feature-box">
+                    <div class="feature-icon">✨</div>
+                    <div class="feature-title">Digital Skills</div>
+                    <div class="feature-desc">Internet par use hone wali practical skills</div>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">📞</div>
+                    <div class="feature-title">Phone Se Kaam</div>
+                    <div class="feature-desc">Sirf phone aur internet se shuru</div>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">⏰</div>
+                    <div class="feature-title">Flexible Time</div>
+                    <div class="feature-desc">Apne comfort ke hisaab se timing</div>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">🎯</div>
+                    <div class="feature-title">Online Identity</div>
+                    <div class="feature-desc">Aapka khud ka digital presence</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STEPS SECTION -->
+    <section class="steps-section py-5">
+        <div class="container">
+            <h2 class="text-center display-5 fw-bold mb-4">What Happens When You Join?</h2>
+            <div class="row g-3">
+                <div class="col-md-6 col-lg-3">
+                    <div class="step-card">
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="step-number">1</div>
+                            <div>
+                                <h3 class="h6 fw-bold mb-2">Instant Connection</h3>
+                                <p class="text-muted mb-0 small">Aap directly Farheen se WhatsApp par connect hoti hain personal guidance ke liye.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="step-card">
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="step-number">2</div>
+                            <div>
+                                <h3 class="h6 fw-bold mb-2">Complete Access</h3>
+                                <p class="text-muted mb-0 small">Structured step-by-step training system jisse aap confuse nahi hoti, clear roadmap milta hai.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="step-card">
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="step-number">3</div>
+                            <div>
+                                <h3 class="h6 fw-bold mb-2">Daily Mentorship</h3>
+                                <p class="text-muted mb-0 small">Regular guidance, reminders & support jisse aap consistently progress karti rahein.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="step-card">
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="step-number">4</div>
+                            <div>
+                                <h3 class="h6 fw-bold mb-2">Implementation & Growth</h3>
+                                <p class="text-muted mb-0 small">Aap jo seekhti hain usko practically apply karna shuru karti hain – apne speed ke saath.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <button class="wa-btn open-any" data-source="Steps Section">
+                    <i data-lucide="message-circle" width="20"></i>
+                    Get Personal Guidance on WhatsApp
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- COACH STATS SECTION -->
+    <section class="coach-stats-section py-5">
+        <div class="container">
+            <h2 class="text-center display-5 fw-bold mb-4">Know Your Coach Better</h2>
+            <div class="row g-3 align-items-center">
+                <div class="col-md-6">
+                    <div class="d-flex align-items-center gap-3 p-3 rounded-2 mb-3 shadow-sm" style="background: linear-gradient(135deg, var(--cream), var(--white));">
+                        <div class="text-white d-flex align-items-center justify-content-center rounded-circle" style="width: 70px; height: 70px; background: linear-gradient(135deg, var(--primary-coral), var(--lavender));">
+                            ⭐
+                        </div>
+                        <div>
+                            <h3 class="fw-bold mb-1 fs-2"><span class="counter" data-target="3" data-suffix="+">0</span></h3>
+                            <p class="mb-0 text-muted fs-5">Years of Digital Experience</p>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center gap-3 p-3 rounded-2 shadow-sm" style="background: linear-gradient(135deg, var(--white), var(--cream));">
+                        <div class="text-white d-flex align-items-center justify-content-center rounded-circle" style="width: 70px; height: 70px; background: linear-gradient(135deg, var(--lavender), var(--midnight));">
+                            👥
+                        </div>
+                        <div>
+                            <h3 class="fw-bold mb-1 fs-2"><span class="counter" data-target="1000" data-suffix="+">0</span></h3>
+                            <p class="mb-0 text-muted fs-5">Learners Touched Through Sessions</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 text-center">
+                    <div class="p-4 rounded-3 shadow-lg text-white" style="background: linear-gradient(135deg, var(--midnight), var(--primary-coral));">
+                        <h3 class="fw-bold fs-3 mb-3">🌟 Ab Aapki Baari Hai</h3>
+                        <p class="small opacity-90 mb-3">
+                            Yeh program aise design hai ki aap slow & steady way mein skills build karein –
+                            bina unrealistic promises, bina pressure. Aapka pace, aapka comfort, hamara support.
+                        </p>
+                        <button class="wa-btn open-any" data-source="Coach Stats Box">
+                            <i data-lucide="message-circle" width="20"></i>
+                            Ask Your Doubts on WhatsApp
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION (CUSTOM) -->
+    <section style="background:#000; padding:50px 0;">
+        <div class="container">
+            <div class="faq-shell">
+                <h2>Frequently Asked Questions</h2>
+                <p>"Main actual kaam kya karungi?", "Safe hai?", "Kitna time dena padega?"</p>
+
+                <div class="faq-item">
+                    <div class="faq-question">Main yahan kaunsa kaam seekhungi?</div>
+                    <div class="faq-answer">
+                        Aap in-demand digital skills seekhengi – jaise social media handling, content creation, basic digital marketing aur online presence banaana. Sab kuch step-by-step, practical tareeke se sikhaya jata hai.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Kya yeh safe aur genuine hai?</div>
+                    <div class="faq-answer">
+                        Haan, yeh skill-based training hai. Aapko koi risky promise, shortcut ya overnight result wala system nahi diya jata. Pure focus learning, practice aur long-term growth par hota hai.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Daily kitna time dena hoga?</div>
+                    <div class="faq-answer">
+                        Aap apni routine ke hisaab se time decide kar sakti hain. Generally 1–2 ghante roze focus se dena ek strong start ke liye enough hota hai. Aap jitna consistent rahengi, utna progress feel hoga.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Kya mujhe pehle se experience ya English aani zaroori hai?</div>
+                    <div class="faq-answer">
+                        Bilkul nahi. Yeh program isi ke liye design hai ki bilkul basic level se start kiya ja sake. Hindi + simple English mein guidance milti hai, aur sab kuch samjhaya jata hai with examples.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Support kaise milega?</div>
+                    <div class="faq-answer">
+                        Aapko WhatsApp par support, guidance messages, clarifications aur regular check-ins milte rahenge. Saath hi aap ek community ka part banti hain jahan doosri learners bhi active hoti hain.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Kya yahan koi earning guarantee hai?</div>
+                    <div class="faq-answer">
+                        Nahi, yahan koi earning guarantee ya fixed result promise nahi diya jata. Har insaan ka pace, situation aur effort alag hota hai. Humara focus aapko skills, mindset aur right direction dena hai – taaki aap apne liye opportunities create kar sakein.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="final-cta-section py-5">
+        <div class="container text-center">
+            <h2 class="display-4 fw-bold mb-3">Ready to Start Your Own Online Journey?</h2>
+            <p class="fs-5 mb-4">Hundreds of women have already started learning these skills – ab aapki turn hai.</p>
+            
+            <div class="card bg-white bg-opacity-35 border-0 p-4 p-md-5 mb-4">
+                <h3 class="h4 fw-bold mb-3">📲 How to Get Started?</h3>
+                <p class="fs-5 mb-3">Bas WhatsApp par mujhe message karein, aur ye details ready rakhein:</p>
+                <div class="row g-2 mb-3">
+                    <div class="col-md-4"><div class="bg-white bg-opacity-30 p-3 rounded"><strong>📝 Name:</strong> Full Name</div></div>
+                    <div class="col-md-4"><div class="bg-white bg-opacity-30 p-3 rounded"><strong>🎂 Age:</strong> Your Age</div></div>
+                    <div class="col-md-4"><div class="bg-white bg-opacity-30 p-3 rounded"><strong>💼 Current Status:</strong> Student / Homemaker / Working</div></div>
+                </div>
+                <p class="fs-6 fw-semibold mb-3">📌 Save This Number: <strong>9724262930</strong></p>
+                
+                <button class="wa-btn open-any" data-source="Final CTA" style="background: white; color: var(--success);">
+                    <i data-lucide="message-circle" width="22"></i>
+                    Message on WhatsApp Now
+                </button>
+            </div>
+            
+            <div class="card bg-white bg-opacity-25 border-0 p-3 mb-3">
+                <h4 class="h5 fw-bold mb-2 text-white">⏳ After You Message:</h4>
+                <div class="row text-white">
+                    <div class="col-md-6"><div class="d-flex align-items-center gap-2 justify-content-center">📋 Clear overview of the process</div></div>
+                    <div class="col-md-6"><div class="d-flex align-items-center gap-2 justify-content-center">🗺 Personalized learning roadmap</div></div>
+                </div>
+            </div>
+            
+            <p class="fs-6 mb-2">✨ Empower her with skills • 🌈 Support her vision • 🚀 Dekhiye kaise direction milne lagta hai</p>
+            <p class="fs-4 fw-bold mb-1">❤ With Strength & Sincerity, Farheen</p>
+            <p class="fs-6 opacity-90 mb-0">👩 Empowering Females to Empower</p>
+        </div>
+    </section>
+
+    <!-- FORM POPUP -->
+    <div id="formContainer">
+        <div class="card form-card">
+            <div class="card-body p-4 position-relative">
+                <button id="closeFormBtn" class="btn-close position-absolute top-0 end-0 m-3" aria-label="Close"></button>
+                <div class="text-center mb-4">
+                    <h2 class="h4 fw-bold mb-1">🚀 Start Your Journey</h2>
+                    <p class="text-muted small">Fill your details – team aapko WhatsApp par guide karega</p>
+                </div>
+                <form id="mainForm" novalidate>
+                    <input type="hidden" id="sourceInfo" name="sourceInfo">
+                    <div class="row g-2">
+                        <div class="col-12">
+                            <label class="form-label d-flex align-items-center gap-2">
+                                <i data-lucide="user" style="width: 16px;"></i> Full Name *
+                            </label>
+                            <input id="inp_name" type="text" class="form-control" required placeholder="Your full name">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label d-flex align-items-center gap-2">
+                                <i data-lucide="phone" style="width: 16px;"></i> Phone *
+                            </label>
+                            <input id="inp_phone" type="tel" class="form-control" required placeholder="10-digit number" maxlength="10">
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label d-flex align-items-center gap-2">
+                                <i data-lucide="calendar" style="width: 16px;"></i> Age *
+                            </label>
+                            <input id="inp_age" type="number" class="form-control" required placeholder="Age" min="15" max="65">
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label d-flex align-items-center gap-2">
+                                <i data-lucide="users" style="width: 16px;"></i> Gender *
+                            </label>
+                            <select id="inp_gender" class="form-select" required>
+                                <option value="">Select</option>
+                                <option value="female">Female</option>
+                                <option value="male">Male</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label d-flex align-items-center gap-2">
+                                <i data-lucide="briefcase" style="width: 16px;"></i> Current Status *
+                            </label>
+                            <select id="inp_profession" class="form-select" required>
+                                <option value="">Select</option>
+                                <option>Student</option>
+                                <option>Homemaker</option>
+                                <option>Working Professional</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="wa-btn w-100">📲 Send Details on WhatsApp</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- COPYRIGHT STRIP -->
+    <div class="copyright-strip">
+      ⚠️ This page is protected by copyright. Unauthorized use is strictly prohibited.<br>
+      🔧 Built by 
+      <a href="https://adhabits.in" target="_blank">AdHabits.in</a>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Init Lucide Icons
+        lucide.createIcons();
+
+        // Counter Animation
+        const counters = document.querySelectorAll('.counter');
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting && !entry.target.classList.contains('counted')) {
+                    entry.target.classList.add('counted');
+                    const target = +entry.target.getAttribute('data-target');
+                    const prefix = entry.target.getAttribute('data-prefix') || '';
+                    const suffix = entry.target.getAttribute('data-suffix') || '';
+                    let current = 0;
+                    const increment = Math.max(1, Math.floor(target / 50));
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if(current >= target) {
+                            current = target;
+                            clearInterval(timer);
+                        }
+                        entry.target.textContent = prefix + current.toLocaleString() + suffix;
+                    }, 30);
+                }
+            });
+        }, { threshold: 0.3 });
+        counters.forEach(counter => counterObserver.observe(counter));
+
+        // FAQ Toggle
+        const faqs = document.querySelectorAll('.faq-item');
+        faqs.forEach(item => {
+            const q = item.querySelector('.faq-question');
+            q.addEventListener('click', () => {
+                item.classList.toggle('active');
+            });
+        });
+
+        // Form Logic with Meta Pixel Tracking + Google Sheets + WhatsApp
+        const formBackdrop = document.getElementById('formBackdrop');
+        const formContainer = document.getElementById('formContainer');
+        const mainForm = document.getElementById('mainForm');
+        const sourceInfo = document.getElementById('sourceInfo');
+        const closeFormBtn = document.getElementById('closeFormBtn');
+
+        // WhatsApp number (Farheen)
+        const WA_NUMBER_INT = "919724262930";
+
+        // Google Sheet endpoint
+        const SHEET_URL = "https://script.google.com/macros/s/AKfycbzxoesXF7YUwbK3yb7jqhcBFW_4kpe-XaABuowrj3IfijhJjTqngbvLzcUrZp1rq9z1/exec";
+
+        function openForm(source = 'Website') {
+            sourceInfo.value = source;
+            formBackdrop.classList.add('show');
+            formContainer.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeForm() {
+            formBackdrop.classList.remove('show');
+            formContainer.classList.remove('show');
+            document.body.style.overflow = '';
+            setTimeout(() => mainForm.reset(), 300);
+        }
+
+        formBackdrop.addEventListener('click', closeForm);
+        closeFormBtn.addEventListener('click', closeForm);
+
+        document.addEventListener('click', (e) => {
+            const trigger = e.target.closest('.open-any');
+            if(trigger && !trigger.closest('#formContainer')) {
+                e.preventDefault();
+                openForm(trigger.getAttribute('data-source') || 'Website');
+            }
+        });
+
+        // Form Submit + WhatsApp + Pixel
+        mainForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('inp_name').value.trim();
+            const phone = document.getElementById('inp_phone').value.replace(/\D/g, '');
+            const age = document.getElementById('inp_age').value;
+            const gender = document.getElementById('inp_gender').value;
+            const profession = document.getElementById('inp_profession').value;
+            const source = sourceInfo.value || 'Website';
+
+            if(!name || phone.length < 6 || !age || !gender || !profession) {
+                alert('Please fill all fields correctly.');
+                return;
+            }
+
+            const sheetData = {
+                name: name,
+                phone: phone,
+                age: age,
+                gender: gender,
+                profession: profession,
+                source: source,
+                timestamp: new Date().toLocaleString("en-IN", {timeZone: "Asia/Kolkata"})
+            };
+
+            // Send to Google Sheets (background)
+            fetch(`${SHEET_URL}?` + new URLSearchParams(sheetData), {
+                method: 'GET',
+                mode: 'no-cors'
+            }).catch(error => {
+                console.error('Error sending to Sheets:', error);
+            });
+
+            // Meta Pixel Lead
+            if (typeof fbq === 'function') {
+                fbq('track', 'Contact');
+                fbq('track', 'Lead', {
+                    content_name: 'WhatsApp Form Submission',
+                    content_category: 'Lead Generation',
+                    content_source: source
+                });
+            }
+
+            // WhatsApp message (no earning claim)
+            const message = encodeURIComponent(
+`Hello Farheen Ma'am,
+
+I am interested in your women-only digital skills program. Here are my details:
+
+Name: ${name}
+Phone: ${phone}
+Age: ${age}
+Gender: ${gender}
+Current Status: ${profession}
+
+Please share how I can start learning with you.`
+            );
+            
+            window.open(`https://wa.me/${WA_NUMBER_INT}?text=${message}`, '_blank');
+            closeForm();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if(e.key === 'Escape') closeForm();
+        });
+    </script>
+</body>
+</html>
