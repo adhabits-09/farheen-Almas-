@@ -6,11 +6,17 @@
   <title>Farheen Almas – Skill-Based Growth for Women</title>
 
   <!-- SEO -->
-  <meta name="description" content="Join 100K+ women learning phone-based digital skills. No experience needed. Start your flexible journey today.">
-
-  <!-- Fonts & Icons -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <meta name="description" content="Join 10K+ women learning phone-based digital skills. No experience needed. Start your flexible journey today.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
 
   <!-- Meta Pixel -->
   <script>
@@ -29,96 +35,325 @@
   src="https://www.facebook.com/tr?id=1294526649348599&ev=PageView&noscript=1"/></noscript>
 
   <style>
+    /* ===== FARHEEN'S WARM THEME COLORS ===== */
     :root{
-      --coral:#FF5E8E;
-      --lavender:#6A67CE;
-      --midnight:#1A1A2E;
+      --primary-pink: #FF5E8E;
+      --coral: #FF6B6B;
+      --amber: #FFC107;
+      --lavender: #6A67CE;
+      --midnight: #1A1A2E;
       --cream:#FFF9F9;
-      --white:#FFFFFF;
+      --creamy-peach: #FFF3E0;
+      --pure-white: #FFFFFF;
+      --charcoal: #212121;
       --success:#00C9B7;
-      --shadow:0 6px 20px rgba(106,103,206,.12);
-      --shadow-hover:0 10px 30px rgba(106,103,206,.18);
+      --warm-shadow:0 6px 20px rgba(233,30,99,.12);
+      --warm-shadow-hover:0 10px 30px rgba(233,30,99,.18);
+      --warm-glow:0 0 25px rgba(255,107,107,.4);
+      --warm-glow-intense:0 0 40px rgba(255,107,107,.6);
     }
     *{box-sizing:border-box;margin:0;padding:0}
-    body{background:var(--cream);color:var(--midnight);font-family:'Inter',sans-serif;line-height:1.6;overflow-x:hidden}
+    body{
+      background:var(--creamy-peach);
+      color:var(--charcoal);
+      font-family:'Inter',sans-serif;
+      line-height:1.6;
+      overflow-x:hidden;
+    }
 
-    /* Hero */
-    .hero{padding:70px 20px 50px;text-align:center;background:linear-gradient(135deg,var(--white),var(--cream))}
-    .badge-custom{background:linear-gradient(135deg,var(--coral),var(--lavender));color:var(--white);padding:8px 20px;border-radius:50px;font-weight:600;font-size:14px;display:inline-block;margin-bottom:15px;box-shadow:var(--shadow)}
-    .hero h1{font-size:32px;font-weight:800;margin-bottom:10px;background:linear-gradient(135deg,var(--midnight),var(--coral));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-    .hero p{font-size:16px;color:#555;max-width:600px;margin:auto}
+    /* ===== LIGHT EFFECTS CSS ===== */
+    @keyframes pulseGlowWarm {
+      0%,100%{box-shadow:0 0 20px rgba(255,107,107,.4);}
+      50%{box-shadow:0 0 40px rgba(255,107,107,.8);}
+    }
+    .glow-pulse{
+      animation:pulseGlowWarm 2.5s infinite;
+      position:relative;
+      z-index:1;
+    }
+    @keyframes shimmer{
+      0%{background-position:-200% 0;}
+      100%{background-position:200% 0;}
+    }
+    .shine-effect{
+      position:relative;
+      overflow:hidden;
+    }
+    .shine-effect::before{
+      content:'';
+      position:absolute;
+      top:-50%;
+      left:-50%;
+      width:200%;
+      height:200%;
+      background:linear-gradient(45deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);
+      background-size:200% 100%;
+      animation:shimmer 3s infinite linear;
+      z-index:0;
+      transform:rotate(30deg);
+      opacity:0;
+      transition:opacity .3s ease;
+    }
+    .shine-effect:hover::before{opacity:1;}
+    .glow-border{
+      border:2px solid transparent;
+      background:linear-gradient(var(--pure-white),var(--pure-white)) padding-box,
+                 linear-gradient(135deg,var(--primary-pink),var(--amber)) border-box;
+      transition:all .4s ease;
+    }
+    .glow-border:hover{
+      box-shadow:0 0 25px rgba(233,30,99,.4);
+      transform:translateY(-3px);
+    }
+    @keyframes buttonShine{
+      0%{transform:translateX(-100%) translateY(-100%) rotate(30deg);opacity:0;}
+      50%{opacity:1;}
+      100%{transform:translateX(100%) translateY(100%) rotate(30deg);opacity:0;}
+    }
+    @keyframes fadeInUp{
+      from{opacity:0;transform:translateY(30px);}
+      to{opacity:1;transform:translateY(0);}
+    }
+    .animate-fade-in{animation:fadeInUp .6s ease-out forwards;opacity:0;}
+    .animate-stagger{animation:fadeInUp .6s ease-out forwards;animation-delay:calc(var(--order) * .1s);opacity:0;}
+    
+    @keyframes white-glitch{
+      0%,100%{transform:translateX(0) skew(0deg);opacity:1;}
+      10%{transform:translateX(-2px) skew(-1deg);opacity:.9;}
+      20%{transform:translateX(2px) skew(1deg);opacity:1;}
+      30%{transform:translateX(-1px) skew(0deg);opacity:.95;}
+      40%{transform:translateX(1px) skew(-.5deg);opacity:1;}
+      50%{transform:translateX(-3px) skew(.5deg);opacity:.9;}
+      60%{transform:translateX(3px) skew(-1deg);opacity:1;}
+    }
+    .wa-btn.glitch-effect:hover{animation:white-glitch .4s ease-in-out;}
+    .wa-btn.glitch-effect::before{
+      content:'';
+      position:absolute;
+      top:0;left:-100%;
+      width:100%;height:100%;
+      background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.6) 50%,transparent 100%);
+      transition:left .6s;z-index:1;
+    }
+    .wa-btn.glitch-effect:hover::before{left:100%;}
 
-    /* Video */
-    .video-box{text-align:center;padding:0 20px 50px}
-    .video-btn{display:inline-block;padding:12px 25px;background:var(--coral);color:var(--white);font-weight:700;border-radius:30px;margin-bottom:20px;animation:shake 1.5s infinite;box-shadow:0 0 8px rgba(255,94,142,.4)}
-    iframe{width:100%;max-width:800px;height:315px;border:0;border-radius:10px}
+    section{padding:50px 0;position:relative;}
+    .hero-section{
+      background:linear-gradient(135deg,var(--pure-white),var(--creamy-peach));
+      padding:70px 0 50px;
+      overflow:hidden;
+    }
+    .badge-custom{
+      background:linear-gradient(135deg,var(--primary-pink),var(--amber));
+      color:var(--pure-white);
+      padding:.6rem 1.5rem;
+      border-radius:50px;
+      font-weight:600;
+      font-size:.875rem;
+      display:inline-block;
+      margin-bottom:1rem;
+      box-shadow:var(--warm-shadow);
+      position:relative;
+      overflow:hidden;
+      border:none;
+    }
+    .gradient-text{
+      background:linear-gradient(135deg,var(--charcoal),var(--primary-pink));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      font-weight:800;
+      font-family:'Playfair Display',serif;
+    }
+    .hero-text-compact{
+      max-width:600px;
+      margin:0 auto 1.5rem;
+      font-size:1.125rem;
+      line-height:1.4;
+    }
+    .wa-btn{
+      background:linear-gradient(135deg,var(--coral),var(--primary-pink));
+      color:var(--pure-white);
+      padding:.85rem 1.8rem;
+      border-radius:50px;
+      font-weight:700;
+      border:none;
+      display:inline-flex;
+      align-items:center;
+      gap:.5rem;
+      box-shadow:0 8px 20px rgba(233,30,99,.3);
+      cursor:pointer;
+      transition:all .3s ease;
+      text-decoration:none;
+      font-size:1rem;
+      white-space:nowrap;
+      position:relative;
+      overflow:hidden;
+    }
+    .wa-btn:hover{
+      transform:translateY(-3px) scale(1.03);
+      box-shadow:var(--warm-glow-intense),0 15px 30px rgba(233,30,99,.4);
+    }
+    .wa-btn:active{transform:translateY(0) scale(.98);}
+    .wa-btn>*{position:relative;z-index:1;}
 
-    /* Coach */
-    .coach{padding:50px 20px;text-align:center;max-width:900px;margin:auto}
-    .coach-tag{background:var(--coral);color:var(--white);padding:6px 14px;border-radius:25px;font-size:14px;display:inline-block;margin-bottom:15px;animation:shake 1s infinite}
-    .coach h2{font-size:28px;margin-bottom:20px}
-    .coach ul{list-style:none;padding:0;margin:0 auto 20px;max-width:300px;text-align:left}
-    .coach li{margin-bottom:10px;font-size:18px}
-    .vision{background:var(--white);padding:15px 20px;border-radius:12px;margin-bottom:25px;box-shadow:var(--shadow)}
-    .vision strong{display:block;margin-bottom:10px}
-    .counters{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;margin-bottom:30px}
-    .counter-box{background:var(--white);border-radius:10px;padding:20px 30px;box-shadow:var(--shadow);min-width:120px;text-align:center}
-    .counter{font-size:26px;font-weight:800;color:var(--coral)}
-    .counter-label{font-size:14px;color:#666}
-    .wa-btn{background:var(--success);color:var(--white);padding:12px 25px;border-radius:50px;font-weight:700;border:none;display:inline-flex;align-items:center;gap:8px;box-shadow:0 6px 18px rgba(0,201,183,.25);cursor:pointer;transition:.3s;text-decoration:none;font-size:15px}
-    .wa-btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 12px 25px rgba(0,201,183,.4)}
+    /* About Section */
+    .about-content {
+      padding-left: 0.5rem;
+    }
+    .stat-card{
+      background:var(--pure-white);
+      padding:1.25rem;
+      border-radius:12px;
+      box-shadow:var(--warm-shadow);
+      text-align:center;
+      transition:all .3s ease;
+      height:100%;
+    }
+    .stat-card:hover{
+      transform:translateY(-5px);
+      box-shadow:var(--warm-shadow-hover);
+    }
+    .counter{
+      font-size:2rem;
+      font-weight:800;
+      color:var(--primary-pink);
+    }
 
-    /* Steps */
-    .steps{padding:50px 20px;background:var(--white)}
-    .steps h2{text-align:center;margin-bottom:30px;font-size:26px}
-    .step-card{background:var(--white);border-radius:15px;padding:20px;margin-bottom:15px;display:flex;align-items:flex-start;gap:15px;box-shadow:var(--shadow);opacity:0;transform:translateX(-100px);transition:.6s}
-    .step-card.right{transform:translateX(100px)}
-    .step-card.visible{opacity:1;transform:translateX(0)}
-    .step-num{width:50px;height:50px;background:linear-gradient(135deg,var(--coral),var(--lavender));color:var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;flex-shrink:0}
-    .step-card h3{font-size:17px;margin-bottom:6px}
-    .step-card p{color:#555;font-size:14px;margin:0}
+    /* Feedback Section */
+    .feedback-viewport{
+      overflow:hidden;
+      margin:1.5rem 0;
+      mask:linear-gradient(90deg,transparent 0%,black 10%,black 90%,transparent 100%);
+      -webkit-mask:linear-gradient(90deg,transparent 0%,black 10%,black 90%,transparent 100%);
+    }
+    .feedback-track{
+      display:flex;
+      gap:15px;
+      width:max-content;
+      animation:scrollLeft 30s linear infinite;
+    }
+    .feedback-track:hover{animation-play-state:paused;}
+    @keyframes scrollLeft{
+      0%{transform:translateX(0);}
+      100%{transform:translateX(-50%);}
+    }
+    .feedback-item{
+      flex-shrink:0;
+      width:260px;
+      height:340px;
+      border-radius:15px;
+      overflow:hidden;
+      transition:transform .4s ease;
+      position:relative;
+      box-shadow:var(--warm-shadow);
+      background:#000;
+    }
+    .feedback-item:hover{
+      transform:scale(1.03);
+      box-shadow:var(--warm-shadow-hover);
+    }
+    .feedback-item img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
 
-    /* FAQ */
-    .faq{padding:50px 20px;max-width:700px;margin:auto}
-    .faq h2{text-align:center;margin-bottom:10px;font-size:26px}
-    .faq>p{text-align:center;font-size:14px;color:#666;margin-bottom:30px}
-    .faq-item{background:var(--white);border-radius:10px;margin-bottom:12px;overflow:hidden;box-shadow:var(--shadow)}
-    .faq-q{padding:15px 20px;cursor:pointer;font-weight:600;font-size:15px;position:relative}
-    .faq-q::after{content:'▼';position:absolute;right:20px;color:var(--coral);transition:.3s}
-    .faq-a{max-height:0;overflow:hidden;background:var(--cream);padding:0 20px;font-size:14px;color:#444;transition:.4s}
-    .faq-item.active .faq-a{padding:15px 20px;max-height:500px}
-    .faq-item.active .faq-q::after{transform:rotate(180deg)}
+    /* Steps Section */
+    .step-card{
+      background:var(--pure-white);
+      border-radius:15px;
+      padding:1.5rem;
+      box-shadow:var(--warm-shadow);
+      transition:all .4s ease;
+      height:100%;
+    }
+    .step-card:hover{
+      transform:translateY(-8px);
+      box-shadow:var(--warm-shadow-hover);
+    }
+    .step-number{
+      width:50px;height:50px;
+      background:linear-gradient(135deg,var(--primary-pink),var(--coral));
+      color:var(--pure-white);
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:800;
+      font-size:1.3rem;
+      flex-shrink:0;
+    }
 
-    /* CTA */
-    .cta{padding:50px 20px;text-align:center;background:linear-gradient(135deg,var(--midnight),var(--coral));color:var(--white);border-radius:15px;max-width:800px;margin:40px auto;box-shadow:0 0 20px rgba(255,94,142,.35)}
-    .cta h2{font-size:28px;margin-bottom:10px}
-    .cta>p{font-size:15px;margin-bottom:30px;opacity:.9}
-    .cta-box{background:rgba(255,255,255,.1);padding:25px 20px;border-radius:12px;margin-bottom:25px}
-    .cta-box h3{font-size:18px;margin-bottom:10px}
-    .cta-flex{display:flex;flex-wrap:wrap;gap:15px;justify-content:center;margin-top:15px}
-    .cta-tag{background:rgba(255,255,255,.15);padding:10px 16px;border-radius:8px;font-size:14px}
-    .cta-btn{background:var(--white);color:var(--success);font-weight:700;padding:14px 30px;border:none;border-radius:30px;cursor:pointer;font-size:16px;animation:shake 1.5s infinite;box-shadow:0 0 8px rgba(0,201,183,.4)}
-    .footer-txt{font-size:14px;margin-top:25px;opacity:.9}
-    .copyright{font-size:13px;margin-top:30px;padding:20px 15px;border-top:1px solid rgba(255,255,255,.2)}
+    /* FAQ Section */
+    .accordion-item{
+      border:none;
+      border-radius:10px !important;
+      margin-bottom:.75rem;
+      box-shadow:var(--warm-shadow);
+    }
+    .accordion-button{
+      background:var(--pure-white);
+      font-weight:600;
+      padding:1rem;
+    }
+    .accordion-button:not(.collapsed){
+      background:linear-gradient(135deg,var(--creamy-peach),var(--pure-white));
+      color:var(--charcoal);
+    }
 
-    /* Form Popup - UPDATED STYLES */
-    .form-backdrop{position:fixed;inset:0;z-index:9999;opacity:0;visibility:hidden;transition:.4s;background:rgba(0,0,0,.7);backdrop-filter:blur(8px)}
-    .form-backdrop.show{opacity:1;visibility:visible}
-    #formContainer{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0.92);z-index:10000;width:90%;max-width:500px;max-height:90vh;opacity:0;visibility:hidden;transition:.4s}
-    #formContainer.show{opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1)}
-    .form-card{background:var(--white);border-radius:10px;padding:25px;box-shadow:0 0 20px rgba(0,0,0,.2);position:relative;overflow-y:auto;max-height:85vh}
-    .form-card .btn-close{position:absolute;top:15px;right:15px;background:none;border:none;font-size:20px;cursor:pointer;z-index:10}
-    .form-card h2{color:var(--coral);margin-bottom:5px;text-align:center;font-size:1.5rem}
-    .form-card>p{text-align:center;font-size:13px;color:#666;margin-bottom:20px}
-    .form-group{margin-bottom:15px}
-    .form-group label{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--coral);margin-bottom:5px}
-    .form-group input,.form-group select{width:100%;padding:10px;border:2px solid #e5e5e5;border-radius:6px;background:var(--cream);color:var(--midnight);font-size:14px}
-    .form-group input:focus,.form-group select:focus{outline:none;border-color:var(--coral)}
-    .submit-btn{width:100%;background:var(--success);color:var(--white);font-weight:700;padding:12px;border:none;border-radius:6px;cursor:pointer;margin-top:10px;font-size:16px;transition:.3s}
-    .submit-btn:hover{transform:translateY(-2px);box-shadow:0 6px 15px rgba(0,201,183,.4)}
+    /* Form Popup */
+    .form-backdrop{
+      position:fixed;inset:0;
+      background:rgba(0,0,0,.7);
+      backdrop-filter:blur(8px);
+      z-index:9999;
+      opacity:0;visibility:hidden;
+      transition:all .4s ease;
+    }
+    .form-backdrop.show{opacity:1;visibility:visible;}
+    #formContainer{
+      position:fixed;top:50%;left:50%;
+      transform:translate(-50%,-50%) scale(.9);
+      z-index:10000;
+      max-width:500px;width:90%;
+      max-height:85vh;
+      opacity:0;visibility:hidden;
+      transition:all .4s ease;
+    }
+    #formContainer.show{
+      opacity:1;visibility:visible;
+      transform:translate(-50%,-50%) scale(1);
+    }
+    .form-card{
+      box-shadow:0 0 40px rgba(233,30,99,.3);
+      border:2px solid rgba(233,30,99,.2);
+    }
+    .form-control,.form-select{
+      border:2px solid #E5E5E5;
+      border-radius:8px;
+      padding:.6rem .9rem;
+      transition:all .3s ease;
+    }
+    .form-control:focus,.form-select:focus{
+      border-color:var(--primary-pink);
+      box-shadow:0 0 0 4px rgba(233,30,99,.15);
+    }
 
-    @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}50%{transform:translateX(2px)}75%{transform:translateX(-1px)}}
-    @media (max-width:480px){.cta-flex{flex-direction:column;align-items:center}.cta-tag{width:100%}}
+    @media(max-width:768px){
+      section{padding:40px 0;}
+      .hero-section{padding:50px 0 30px;}
+      .feedback-item{width:220px;height:280px;}
+      .counter{font-size:1.6rem;}
+      .wa-btn{width:100%;justify-content:center;}
+      h1{font-size:2rem !important;}
+      h2{font-size:1.5rem !important;}
+    }
+    @media(prefers-reduced-motion:reduce){
+      *{animation-duration:.01ms !important;transition-duration:.01ms !important;}
+      .feedback-track{animation:none !important;}
+      .wa-btn.glitch-effect:hover{animation:none !important;}
+    }
   </style>
 </head>
 <body>
@@ -126,196 +361,295 @@
 <!-- FORM POPUP BACKDROP -->
 <div class="form-backdrop" id="formBackdrop"></div>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="badge-custom">🚺 Women Only Community</div>
-  <h1>Join <span class="counter" data-target="100000">0</span>+ Women</h1>
-  <p>Rising Together • From Homemaker to Skill-Based Growth</p>
+<!-- ===== HERO SECTION ===== -->
+<section class="hero-section text-center">
+  <div class="container position-relative">
+    <div class="badge-custom animate-stagger glow-pulse mb-3" style="--order:1;">🚺 Women Only Community</div>
+    <h1 class="display-3 fw-bold gradient-text mb-2 animate-stagger" style="--order:2;">
+      Join <span class="counter" data-target="10000" data-suffix="+">0</span> Women
+    </h1>
+    <p class="hero-text-compact text-muted animate-stagger" style="--order:3;">
+      Rising Together • From Homemaker to Skill-Based Growth
+    </p>
+  </div>
 </section>
 
-<!-- VIDEO -->
-<section class="video-box">
-  <div class="video-btn">👇 First Watch This Full Video 👇</div>
-  <iframe src="https://www.youtube.com/embed/n25J8WqnWsA?si=tCCkijFWfw6KiQDg" allowfullscreen></iframe>
-</section>
+<!-- ===== ABOUT SECTION WITH VIDEO ===== -->
+<section class="py-5 bg-white">
+  <div class="container">
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-6 animate-stagger" style="--order:1;">
+        <div class="wa-btn glow-pulse mb-3 d-inline-block">👇 First Watch This Full Video 👇</div>
+        <div class="ratio ratio-16x9" style="border-radius:15px;overflow:hidden;box-shadow:var(--warm-shadow-hover);">
+          <iframe src="https://www.youtube.com/embed/n25J8WqnWsA?si=tCCkijFWfw6KiQDg" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+      <div class="col-lg-6 animate-stagger about-content" style="--order:2;">
+        <div class="badge-custom mb-2 glow-pulse">💫 Your Coach</div>
+        <h2 class="display-5 fw-bold mb-3">Hi, I'm Farheen Almas</h2>
+        
+        <div class="mb-4">
+          <p class="fs-5 mb-2">🏡 Ek homemaker se skill mentor tak ka safar</p>
+          <p class="fs-5 mb-2">💻 Freelancer & Digital Skills Expert</p>
+          <p class="fs-5 mb-2">🎯 My Vision: "Empowering Females to Empower"</p>
+          <p class="fs-5">Ab aur bhi strong ban ke saath me growth karna chahti hoon - ready ho toh WhatsApp karein 👇</p>
+        </div>
+        
+        <button class="wa-btn mb-4 open-any shine-effect glitch-effect" data-source="About Section">
+          <i data-lucide="message-circle" width="20"></i>
+          Connect on WhatsApp
+        </button>
 
-<!-- COACH -->
-<section class="coach">
-  <div class="coach-tag">👩🏫 Your Coach</div>
-  <h2>Hi, I'm Farheen Almas</h2>
-  <ul>
-    <li>🏡 Ek homemaker</li>
-    <li>💻 Freelancer</li>
-    <li>🎯 Skill Mentor</li>
-  </ul>
-  <div class="vision">
-    <strong>🎯 Mera Vision:</strong>
-    <div>"Empowering Females to Empower"</div>
-  </div>
-  <div class="counters">
-    <div class="counter-box">
-      <div class="counter" data-target="5">0</div>
-      <div class="counter-label">Years Experience</div>
-    </div>
-    <div class="counter-box">
-      <div class="counter" data-target="300">0</div>
-      <div class="counter-label">Students Helped</div>
-    </div>
-    <div class="counter-box">
-      <div class="counter" data-target="100000" data-prefix="₹">0</div>
-      <div class="counter-label">Monthly Growth (₹)</div>
-    </div>
-  </div>
-  <button class="wa-btn open-any">💬 Connect on WhatsApp</button>
-</section>
-
-<!-- STEPS -->
-<section class="steps">
-  <h2>What Happens When You Join?</h2>
-  <div class="step-card animate-left">
-    <div class="step-num">1</div>
-    <div>
-      <h3>Instant Connection</h3>
-      <p>Direct WhatsApp access to Farheen for personal guidance.</p>
-    </div>
-  </div>
-  <div class="step-card right animate-right">
-    <div class="step-num">2</div>
-    <div>
-      <h3>Complete Access</h3>
-      <p>Step-by-step training system to grow fast.</p>
-    </div>
-  </div>
-  <div class="step-card animate-left">
-    <div class="step-num">3</div>
-    <div>
-      <h3>Daily Mentorship</h3>
-      <p>24/7 support & community access.</p>
-    </div>
-  </div>
-  <div class="step-card right animate-right">
-    <div class="step-num">4</div>
-    <div>
-      <h3>Start Confidently</h3>
-      <p>Begin from Week 1 with clarity.</p>
+        <div class="row g-3">
+          <div class="col-md-4">
+            <div class="stat-card shine-effect">
+              <div class="counter" data-target="5" data-suffix="+">0</div>
+              <div class="text-muted small">Years Experience</div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="stat-card shine-effect">
+              <div class="counter" data-target="300" data-suffix="+">0</div>
+              <div class="text-muted small">Students Helped</div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="stat-card shine-effect">
+              <div class="counter" data-target="100000" data-prefix="₹">0</div>
+              <div class="text-muted small">Monthly Growth</div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- FAQ -->
-<section class="faq">
-  <h2>Frequently Asked Questions</h2>
-  <p>“What work will I do?”, “Is this legit?”, “How much time?”</p>
+<!-- ===== REMOVED SEPARATE VIDEO SECTION (now in About) ===== -->
 
-  <div class="faq-item">
-    <div class="faq-q">What kind of work will I be doing?</div>
-    <div class="faq-a">Digital skills: social media, content creation, digital marketing. 100% legitimate.</div>
-  </div>
-  <div class="faq-item">
-    <div class="faq-q">When can I expect results?</div>
-    <div class="faq-a">Most students see first rewards within 4 weeks; steady growth in 2–3 months with consistent effort.</div>
-  </div>
-  <div class="faq-item">
-    <div class="faq-q">Do I need any prior experience?</div>
-    <div class="faq-a">No experience needed! Step-by-step guidance from zero to confident.</div>
-  </div>
-  <div class="faq-item">
-    <div class="faq-q">What support will I get?</div>
-    <div class="faq-a">Daily mentorship, 24/7 WhatsApp, weekly calls & community.</div>
-  </div>
-  <div class="faq-item">
-    <div class="faq-q">Is there any investment?</div>
-    <div class="faq-a">A single nominal training fee – no hidden costs ever.</div>
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="cta">
-  <h2>Ready to Transform Your Life?</h2>
-  <p>Join thousands of women on their journey to skill-based independence.</p>
-
-  <div class="cta-box">
-    <h3>📲 How to Get Started?</h3>
-    <p>Bas apni journey start karne ke liye ye details taiyaar rakhiye:</p>
-    <div class="cta-flex">
-      <div class="cta-tag">📋 Name: Full Name</div>
-      <div class="cta-tag">🎂 Age: Your Age</div>
-      <div class="cta-tag">💼 Profession: Current Status</div>
+<!-- ===== AUTO-SCROLLING FEEDBACK SECTION ===== -->
+<section class="py-5" style="background: linear-gradient(135deg, var(--creamy-peach), var(--pure-white));">
+  <div class="container">
+    <h2 class="text-center display-5 fw-bold mb-3 animate-stagger" style="--order:1;">✨ Real Success Stories</h2>
+    <p class="text-center text-muted mb-4 animate-stagger" style="--order:2;">See authentic feedback from our thriving community</p>
+    
+    <div class="feedback-viewport animate-stagger" style="--order:3;">
+      <div class="feedback-track">
+        <!-- Original Images -->
+        <div class="feedback-item"><img src="https://i.postimg.cc/CxsfTTwk/FArheen-Fb-7.png" alt="Student Success 1" loading="lazy"></div>
+        <div class="feedback-item"><img src="https://i.postimg.cc/DwTbMy3b/FArheen-Fb-5.png" alt="Student Success 2" loading="lazy"></div>
+        <div class="feedback-item"><img src="https://i.postimg.cc/zGrRcXYJ/FArheen-Fb-4.png" alt="Student Success 3" loading="lazy"></div>
+        <div class="feedback-item"><img src="https://i.postimg.cc/8zSr0Pgk/FArheen-Fb-3.png" alt="Student Success 4" loading="lazy"></div>
+        <div class="feedback-item"><img src="https://i.postimg.cc/K82gHvhx/FArheen-Fb-2.png" alt="Student Success 5" loading="lazy"></div>
+        <div class="feedback-item"><img src="https://i.postimg.cc/Njcrzfvt/FArheen-Fb-1.png" alt="Student Success 6" loading="lazy"></div>
+        <div class="feedback-item"><img src="https://i.postimg.cc/FFwS0VP8/FArheen-Fb-6.png" alt="Student Success 7" loading="lazy"></div>
+        <!-- Duplicate for seamless loop -->
+        <div class="feedback-item"><img src="https://i.postimg.cc/Sx2tDdqn/Farheen-Fb-9.jpg" alt="Student Success 1" loading="lazy"></div>
+        <div class="feedback-item"><img src="https://i.postimg.cc/FFTWv8H4/Farheen-Fb-10.jpg" alt="Student Success 2" loading="lazy"></div>
+      </div>
+    </div>
+    
+    <div class="text-center mt-4">
+      <button class="wa-btn open-any shine-effect glitch-effect" data-source="Feedback Section">
+        <i data-lucide="message-circle" width="20"></i>
+        Join Our Success Stories
+      </button>
     </div>
   </div>
+</section>
 
-  <div class="cta-small">
-    <h4>⏳ Within 24 hours:</h4>
-    <p>✅ Clear Roadmap</p>
-  </div>
+<!-- ===== STEPS SECTION ===== -->
+<section class="py-5 bg-white">
+  <div class="container">
+    <h2 class="text-center display-5 fw-bold mb-4">What Happens When You Join?</h2>
+    <div class="row g-3">
+      <div class="col-md-6 col-lg-3">
+        <div class="step-card shine-effect">
+          <div class="d-flex align-items-start gap-3">
+            <div class="step-number">1</div>
+            <div>
+              <h3 class="h5 fw-bold mb-2">Instant Connection</h3>
+              <p class="text-muted mb-0 small">Direct WhatsApp access to Farheen for personal guidance</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="step-card shine-effect">
+          <div class="d-flex align-items-start gap-3">
+            <div class="step-number">2</div>
+            <div>
+              <h3 class="h5 fw-bold mb-2">Complete Access</h3>
+              <p class="text-muted mb-0 small">Step-by-step training system to grow fast</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="step-card shine-effect">
+          <div class="d-flex align-items-start gap-3">
+            <div class="step-number">3</div>
+            <div>
+              <h3 class="h5 fw-bold mb-2">Daily Mentorship</h3>
+              <p class="text-muted mb-0 small">24/7 support & community access</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="step-card shine-effect">
+          <div class="d-flex align-items-start gap-3">
+            <div class="step-number">4</div>
+            <div>
+              <h3 class="h5 fw-bold mb-2">Start Confidently</h3>
+              <p class="text-muted mb-0 small">Begin from Week 1 with clarity</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
-  <button class="cta-btn open-any">💬 Message on WhatsApp Now</button>
-
-  <div class="footer-txt">
-    ✨ Empower her with skills • 🌈 Support her with vision • 🚀 Dreams to direction<br><br>
-    ❤️ <strong>With Strength & Sincerity, Farheen Almas</strong><br>
-    👩‍🏫 Empowering Females to Empower
-  </div>
-
-  <div class="copyright">
-    ⚠️ This page is protected by copyright. Unauthorized use is strictly prohibited.<br>
-    🔧 Built by <a href="https://adhabits.in" target="_blank" style="color:var(--white)">AdHabits.in</a>
+    <div class="text-center mt-5">
+      <button class="wa-btn open-any shine-effect glitch-effect" data-source="Steps">
+        <i data-lucide="message-circle" width="20"></i>
+        Get Started Now
+      </button>
+    </div>
   </div>
 </section>
 
-<!-- Form Popup - UPDATED STRUCTURE -->
+<!-- ===== FAQ SECTION ===== -->
+<section class="py-5" style="background: linear-gradient(135deg, var(--creamy-peach), var(--pure-white));">
+  <div class="container">
+    <h2 class="text-center display-5 fw-bold mb-4">Frequently Asked Questions</h2>
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <div class="accordion" id="faqAccordion">
+          <div class="accordion-item glow-border">
+            <h2 class="accordion-header"><button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#faq1">What kind of work will I be doing?</button></h2>
+            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion"><div class="accordion-body text-muted">Digital skills: social media, content creation, digital marketing. 100% legitimate.</div></div>
+          </div>
+          <div class="accordion-item glow-border">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq2">When can I expect results?</button></h2>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body text-muted">Most students see first rewards within 4 weeks; steady growth in 2–3 months with consistent effort.</div></div>
+          </div>
+          <div class="accordion-item glow-border">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq3">Do I need any prior experience?</button></h2>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body text-muted">No experience needed! Step-by-step guidance from zero to confident.</div></div>
+          </div>
+          <div class="accordion-item glow-border">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq4">What support will I get?</button></h2>
+            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body text-muted">Daily mentorship, 24/7 WhatsApp, weekly calls & community.</div></div>
+          </div>
+          <div class="accordion-item glow-border">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq5">Is there any investment?</button></h2>
+            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body text-muted">A single nominal training fee – no hidden costs ever.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FINAL CTA SECTION ===== -->
+<section class="py-5 text-white" style="background: linear-gradient(135deg, var(--midnight), var(--primary-pink));">
+  <div class="container text-center">
+    <h2 class="display-4 fw-bold mb-3">Ready to Transform Your Life?</h2>
+    <p class="fs-5 mb-4">Join thousands of women on their journey to skill-based independence</p>
+    
+    <div class="card border-0 p-4 p-md-5 mb-4" style="background: var(--pure-white); color: var(--charcoal);">
+      <h3 class="h4 fw-bold mb-3">📲 How to Get Started?</h3>
+      <p class="fs-5 mb-3">Bas apni journey start karne ke liye ye details taiyaar rakhiye:</p>
+      <div class="row g-2 mb-3">
+        <div class="col-md-4"><div class="glow-border text-dark p-3 rounded" style="background: var(--creamy-peach);"><strong>📋 Name:</strong> Full Name</div></div>
+        <div class="col-md-4"><div class="glow-border text-dark p-3 rounded" style="background: var(--creamy-peach);"><strong>🎂 Age:</strong> Your Age</div></div>
+        <div class="col-md-4"><div class="glow-border text-dark p-3 rounded" style="background: var(--creamy-peach);"><strong>💼 Profession:</strong> Current Status</div></div>
+      </div>
+      
+      <button class="wa-btn open-any glow-pulse glitch-effect" data-source="Final CTA" style="background: white; color: var(--coral);">
+        <i data-lucide="message-circle" width="22"></i>
+        Message on WhatsApp Now
+      </button>
+    </div>
+    
+    <div class="card border-0 p-3 mb-3 glow-border" style="background: rgba(255,255,255,.15);">
+      <h4 class="h5 fw-bold mb-2">⏳ Within 24 hours:</h4>
+      <p class="mb-0">✅ Clear Roadmap</p>
+    </div>
+    
+    <p class="fs-6 mb-2">✨ Empower her with skills • 🌈 Support her with vision • 🚀 Dreams to direction</p>
+    <p class="fs-4 fw-bold mb-1">❤️ <strong>With Strength & Sincerity, Farheen Almas</strong></p>
+    <p class="fs-6 opacity-90 mb-0">Creat By Adhabits </p>
+  </div>
+</section>
+
+<!-- ===== FORM POPUP ===== -->
 <div id="formContainer">
-  <div class="form-card">
-    <button class="btn-close" id="closeFormBtn">✖</button>
-    <h2>🚀 Start Your Journey</h2>
-    <p>Fill details to get started</p>
-    <form id="popupForm" novalidate>
-      <div class="form-group">
-        <label><i data-lucide="user" width="16"></i> Full Name *</label>
-        <input type="text" id="pfName" required placeholder="Your full name">
+  <div class="card form-card glow-pulse">
+    <div class="card-body p-4 position-relative">
+      <button id="closeFormBtn" class="btn-close position-absolute top-0 end-0 m-3" aria-label="Close"></button>
+      <div class="text-center mb-4">
+        <h2 class="h4 fw-bold mb-1" style="color:var(--primary-pink);">🚀 Start Your Journey</h2>
+        <p class="text-muted small">Fill details to get started</p>
       </div>
-      <div class="form-group">
-        <label><i data-lucide="phone" width="16"></i> Phone *</label>
-        <input type="tel" id="pfPhone" required placeholder="10-digit number" maxlength="10">
-      </div>
-      <div class="form-group">
-        <label><i data-lucide="calendar" width="16"></i> Age *</label>
-        <input type="number" id="pfAge" required placeholder="Your age" min="15" max="65">
-      </div>
-      <div class="form-group">
-        <label><i data-lucide="users" width="16"></i> Gender *</label>
-        <select id="pfGender" required>
-          <option value="">Select</option>
-          <option value="female">Female</option>
-          <option value="male">Male</option>
-          <option value="other">Other</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label><i data-lucide="briefcase" width="16"></i> Profession *</label>
-        <select id="pfProf" required>
-          <option value="">Select</option>
-          <option>Student</option>
-          <option>Homemaker</option>
-          <option>Working Professional</option>
-          <option>Other</option>
-        </select>
-      </div>
-      <button type="submit" class="submit-btn">📲 Send to WhatsApp</button>
-    </form>
+      <form id="mainForm" novalidate>
+        <input type="hidden" id="sourceInfo" name="sourceInfo">
+        <div class="row g-2">
+          <div class="col-12">
+            <label class="form-label d-flex align-items-center gap-2"><i data-lucide="user" style="width:16px;"></i> Full Name *</label>
+            <input id="inp_name" type="text" class="form-control" required placeholder="Your full name">
+          </div>
+          <div class="col-12">
+            <label class="form-label d-flex align-items-center gap-2"><i data-lucide="phone" style="width:16px;"></i> Phone *</label>
+            <input id="inp_phone" type="tel" class="form-control" required placeholder="10-digit number" maxlength="10">
+          </div>
+          <div class="col-6">
+            <label class="form-label d-flex align-items-center gap-2"><i data-lucide="calendar" style="width:16px;"></i> Age *</label>
+            <input id="inp_age" type="number" class="form-control" required placeholder="Age" min="15" max="65">
+          </div>
+          <div class="col-6">
+            <label class="form-label d-flex align-items-center gap-2"><i data-lucide="users" style="width:16px;"></i> Gender *</label>
+            <select id="inp_gender" class="form-select" required>
+              <option value="">Select</option>
+              <option value="female">Female</option>
+              <option value="male">Male</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <label class="form-label d-flex align-items-center gap-2"><i data-lucide="briefcase" style="width:16px;"></i> Profession *</label>
+            <select id="inp_profession" class="form-select" required>
+              <option value="">Select Profession</option>
+              <option>Student</option>
+              <option>Homemaker</option>
+              <option>Working Professional</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <button type="submit" class="wa-btn w-100 glitch-effect">📲 Send to WhatsApp</button>
+          </div>
+        </div>
+      </form>
+    </div>
   </div>
 </div>
 
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-/* Counter animation - ORIGINAL */
+/* ===== OPTIMIZED SCRIPT ===== */
+lucide.createIcons();
+
+// Counter Animation
 const counters=document.querySelectorAll('.counter');
 const counterObserver=new IntersectionObserver(entries=>{
   entries.forEach(entry=>{
     if(entry.isIntersecting&&!entry.target.classList.contains('counted')){
       entry.target.classList.add('counted');
-      const target=+entry.target.dataset.target;
-      const prefix=entry.target.dataset.prefix||'';
-      const suffix=entry.target.dataset.suffix||'';
+      const target=+entry.target.getAttribute('data-target');
+      const prefix=entry.target.getAttribute('data-prefix')||'';
+      const suffix=entry.target.getAttribute('data-suffix')||'';
       let current=0;
       const inc=Math.max(1,Math.floor(target/50));
       const timer=setInterval(()=>{
@@ -326,57 +660,98 @@ const counterObserver=new IntersectionObserver(entries=>{
     }
   });
 },{threshold:0.3});
-counters.forEach(c=>counterObserver.observe(c));
+counters.forEach(counter=>counterObserver.observe(counter));
 
-/* Form popup - UPDATED LOGIC */
-const backdrop=document.getElementById('formBackdrop');
-const container=document.getElementById('formContainer');
-const closeBtn=document.getElementById('closeFormBtn');
-const popupForm=document.getElementById('popupForm');
-const WA_NUMBER_INT="919724262930"; // ✅ UPDATED NUMBER
+// ===== GOOGLE SHEET + WHATSAPP FORM LOGIC =====
+const formBackdrop=document.getElementById('formBackdrop');
+const formContainer=document.getElementById('formContainer');
+const mainForm=document.getElementById('mainForm');
+const sourceInfo=document.getElementById('sourceInfo');
+const closeFormBtn=document.getElementById('closeFormBtn');
 
-function openForm(){backdrop.classList.add('show');container.classList.add('show');document.body.style.overflow='hidden';}
-function closeForm(){backdrop.classList.remove('show');container.classList.remove('show');document.body.style.overflow='';popupForm.reset();}
-document.querySelectorAll('.open-any').forEach(btn=>btn.addEventListener('click',openForm));
-backdrop.addEventListener('click',closeForm);
-closeBtn.addEventListener('click',closeForm);
+// ✅ UPDATED GOOGLE SCRIPT URL
+const SCRIPT_URL="https://script.google.com/macros/s/AKfycby8Q4aqxCQSUD8YMAaYm73_65VEausAGhuyPsmgUnHqpnj8Nyhifv7v_V7gx8CnMmai9g/exec";
+const WA_NUMBER_INT="919537384390";
 
-/* WhatsApp + Pixel - UPDATED */
-popupForm.addEventListener('submit',e=>{
+function openForm(source='site'){
+  sourceInfo.value=source;
+  formBackdrop.classList.add('show');
+  formContainer.classList.add('show');
+  document.body.style.overflow='hidden';
+}
+
+function closeForm(){
+  formBackdrop.classList.remove('show');
+  formContainer.classList.remove('show');
+  document.body.style.overflow='';
+  setTimeout(()=>mainForm.reset(),300);
+}
+
+formBackdrop.addEventListener('click',closeForm);
+closeFormBtn.addEventListener('click',closeForm);
+
+document.addEventListener('click',e=>{
+  const trigger=e.target.closest('.open-any');
+  if(trigger&&!trigger.closest('#formContainer')){
+    e.preventDefault();
+    openForm(trigger.getAttribute('data-source')||'Website');
+  }
+});
+
+mainForm.addEventListener('submit',e=>{
   e.preventDefault();
-  const name=document.getElementById('pfName').value.trim();
-  const phone=document.getElementById('pfPhone').value.replace(/\D/g,'');
-  const age=document.getElementById('pfAge').value;
-  const gender=document.getElementById('pfGender').value;
-  const prof=document.getElementById('pfProf').value;
-  
-  if(!name||phone.length<6||!age||!gender||!prof){alert('Please fill all fields correctly.');return;}
+  const name=document.getElementById('inp_name').value.trim();
+  const phone=document.getElementById('inp_phone').value.replace(/\D/g,'');
+  const age=document.getElementById('inp_age').value;
+  const gender=document.getElementById('inp_gender').value;
+  const profession=document.getElementById('inp_profession').value;
 
-  /* Meta Pixel */
-  if(typeof fbq==='function'){
-    fbq('track','Contact');
-    fbq('track','Lead',{content_name:'WhatsApp Form',name:name,phone:phone,age:age,gender:gender,profession:prof});
+  if(!name||phone.length<6||!age||!gender||!profession){
+    alert('Please fill all fields correctly.');
+    return;
   }
 
-  /* WhatsApp - UPDATED NUMBER */
-  const msg=`Hello Farheen Ma'am,%0A%0AName: ${name}%0APhone: ${phone}%0AAge: ${age}%0AGender: ${gender}%0AProfession: ${prof}%0AI'm ready to start my skill journey.%0A#LandingPage`;
-  window.open(`https://wa.me/${WA_NUMBER_INT}?text=${msg}`,'_blank');
+  // ---- 1) SEND DATA TO GOOGLE SHEET ----
+  const formData=new FormData();
+  formData.append('name',name);
+  formData.append('phone',phone);
+  formData.append('age',age);
+  formData.append('gender',gender);
+  formData.append('profession',profession);
+  formData.append('source',sourceInfo.value||'Website');
+  formData.append('timestamp',new Date().toISOString());
+
+  fetch(SCRIPT_URL,{
+    method:'POST',
+    body:formData,
+    mode:'no-cors'
+  }).catch(err=>console.error('Sheet error:',err));
+
+  // ---- 2) WHATSAPP MESSAGE REDIRECT (SIMPLE MESSAGE ONLY) ----
+  // ✅ UPDATED: Simple message without personal data
+  const message=encodeURIComponent(
+    `I'm ready to start my skill journey. Please share next steps.`
+  );
+
+  if(typeof fbq!=='undefined'){
+    fbq('track','Contact');
+    fbq('track','Lead',{
+      content_name:'WhatsApp Form',
+      name:name,
+      phone:phone,
+      age:age,
+      gender:gender,
+      profession:profession
+    });
+  }
+
+  window.open(`https://wa.me/${WA_NUMBER_INT}?text=${message}`,'_blank');
   closeForm();
 });
 
-/* FAQ - ORIGINAL */
-document.querySelectorAll('.faq-q').forEach(q=>{
-  q.addEventListener('click',()=>q.parentElement.classList.toggle('active'));
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')closeForm();
 });
-
-/* Scroll reveal steps - ORIGINAL */
-const stepCards=document.querySelectorAll('.step-card');
-const stepObserver=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');stepObserver.unobserve(entry.target);}});
-},{threshold:0.3});
-stepCards.forEach(c=>stepObserver.observe(c));
-
-lucide.createIcons();
 </script>
 </body>
 </html>
